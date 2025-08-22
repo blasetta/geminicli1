@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Guide to Gemini CLI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate Gray & Sky Blue -->
+    <!-- Application Structure Plan: The SPA is structured into four main, navigable sections: 'Home', 'Getting Started', 'Core Concepts', and a 'Practical Example'. This thematic approach was chosen over a linear document structure to allow users to jump directly to the content most relevant to them. The 'Home' section provides a high-level overview. 'Getting Started' logically groups installation and authentication. 'Core Concepts' separates the agent's internal capabilities from its external extensibility (MCP). The 'Practical Example' is presented as a step-by-step interactive walkthrough to improve comprehension. This structure enhances usability by breaking down a dense technical topic into digestible, self-contained, and interactive modules. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Gemini CLI capabilities. Goal: Inform/Organize. Viz/Method: Donut Chart (Chart.js) and interactive cards. Interaction: Hover effects on cards. Justification: A chart visually breaks down the tool categories, making them easier to grasp than a simple list. Cards provide organized, bite-sized information. Library: Chart.js (Canvas).
+        - Report Info: Installation commands. Goal: Inform/Instruct. Viz/Method: Styled code blocks. Interaction: "Copy" buttons for each command. Justification: Provides direct, actionable utility for the user, reducing friction in the setup process. Method: Vanilla JS for clipboard interaction.
+        - Report Info: Postgres/Context7 example. Goal: Demonstrate a process. Viz/Method: A 3-step interactive wizard. Interaction: "Next Step" buttons to reveal subsequent stages (config, prompt, output). Justification: Guides the user through the workflow sequentially, preventing information overload and making the example easier to follow and understand. Method: Vanilla JS for state management and content visibility.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link.active {
+            color: #0284c7; /* sky-600 */
+            border-bottom-color: #0284c7;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .code-block {
+            position: relative;
+            background-color: #1e293b; /* slate-800 */
+            color: #e2e8f0; /* slate-200 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: #475569; /* slate-600 */
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: background-color 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: #334155; /* slate-700 */
+        }
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 9999px;
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0c4a6e; /* sky-800 */
+            font-weight: 600;
+            border: 2px solid #bae6fd; /* sky-200 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: auto;
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">Interactive Guide to Gemini CLI</h1>
+            <p class="mt-4 text-lg text-slate-600">An explorable guide to installing, using, and extending Google's AI assistant in your terminal.</p>
+        </header>
+
+        <nav class="flex justify-center border-b border-slate-200 mb-8">
+            <a id="nav-home" class="nav-link active py-4 px-6 border-b-2 border-transparent text-slate-600 hover:text-sky-600 font-medium">Home</a>
+            <a id="nav-getting-started" class="nav-link py-4 px-6 border-b-2 border-transparent text-slate-600 hover:text-sky-600 font-medium">Getting Started</a>
+            <a id="nav-core-concepts" class="nav-link py-4 px-6 border-b-2 border-transparent text-slate-600 hover:text-sky-600 font-medium">Core Concepts</a>
+            <a id="nav-example" class="nav-link py-4 px-6 border-b-2 border-transparent text-slate-600 hover:text-sky-600 font-medium">Practical Example</a>
+        </nav>
+
+        <main>
+            <!-- Home Section -->
+            <section id="content-home" class="content-section active">
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Welcome!</h2>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        This guide provides an interactive overview of the Gemini Command-Line Interface (CLI). Unlike a static document, this application allows you to explore the key features of Gemini CLI in a more engaging way. You'll learn how to install and authenticate the CLI, understand its core capabilities as an AI agent, and see a practical example of how it can be extended to generate code with real-time documentation.
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        Use the navigation tabs above to move between sections. Start with "Getting Started" to set up the CLI, dive into "Core Concepts" to understand how it works, and then explore the "Practical Example" to see it in action.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Getting Started Section -->
+            <section id="content-getting-started" class="content-section">
+                 <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Installation and Prerequisites</h2>
+                    <p class="text-slate-600 mb-6">Before installing, ensure you have Node.js (version 20 or greater) in your environment.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-semibold text-slate-800 mb-2">1. Update NPM (Node Package Manager)</h3>
+                            <p class="text-sm text-slate-600 mb-2">It's good practice to ensure you have the latest version of npm.</p>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                <pre>npm install -g npm</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-slate-800 mb-2">2. Install Gemini CLI</h3>
+                            <p class="text-sm text-slate-600 mb-2">Install the Gemini CLI globally using npm.</p>
+                            <div class="code-block">
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                                <pre>npm install -g @google/gemini-cli</pre>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-8 border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Authentication and Access</h2>
+                     <p class="text-slate-600 mb-6">Upon first execution, Gemini CLI will prompt you to authenticate.</p>
+                     <div class="bg-sky-50 border border-sky-200 text-sky-800 p-4 rounded-lg">
+                        <h3 class="font-semibold mb-2">OAuth Authentication (Recommended)</h3>
+                        <p class="text-sm">The primary method is logging in with your Google Account. This provides access to a generous free tier, making the CLI effectively free for most individual developers and anyone with a Gemini Code Assist License. Simply follow the prompts in your terminal after the first run.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Concepts Section -->
+            <section id="content-core-concepts" class="content-section">
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200 mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Advanced Agent Capabilities</h2>
+                    <p class="text-slate-600 mb-6">Gemini CLI is more than a chat interface; it's an interactive agent that can reason and execute multi-step tasks using a suite of built-in tools.</p>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="text-slate-700 leading-relaxed mb-4">The agent autonomously selects the best tool for a given task, whether it's reading a local file, running a shell command, or searching the web. This allows it to handle complex requests that require interaction with your local environment.</p>
+                            <p class="text-slate-700 leading-relaxed">You can inspect all available built-in tools by running the <code class="bg-slate-200 text-sm p-1 rounded">/tools</code> command in the CLI. This provides transparency into the actions the agent can perform.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="toolsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Extensibility via MCP</h2>
+                    <p class="text-slate-600 mb-6">The true power of Gemini CLI lies in its extensibility through the **Model Context Protocol (MCP)**.</p>
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 text-3xl">🔌</div>
+                        <div>
+                            <p class="text-slate-700 leading-relaxed mb-2">MCP is an open standard that allows the CLI to connect to external servers, effectively giving it new, powerful, custom tools. Think of it as a plugin system or an API for the AI.</p>
+                            <p class="text-slate-700 leading-relaxed">By connecting to an MCP server like **Context7**, the agent gains access to real-time documentation and context for thousands of libraries, enabling it to generate more accurate, up-to-date, and context-aware code.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Example Section -->
+            <section id="content-example" class="content-section">
+                <div class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Generating Postgres Code with Context7</h2>
+                    <p class="text-slate-600 mb-8">This example demonstrates how to configure an MCP server and use it to generate a documented Python script for PostgreSQL.</p>
+                    
+                    <div id="example-step-1" class="example-step">
+                        <div class="flex items-start space-x-4">
+                            <div class="step-indicator">1</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Configure the Context7 MCP Server</h3>
+                                <p class="text-slate-600 mb-4">First, tell Gemini CLI where to find the Context7 server. Add the following configuration to your <code class="bg-slate-200 text-sm p-1 rounded">~/.gemini/settings.json</code> file.</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre>{
+  "mcpServers": {
+    "context7": {
+      "httpUrl": "https://mcp.context7.com/mcp"
+    }
+  }
+}</pre>
+                                </div>
+                                <button onclick="showStep(2)" class="mt-6 bg-sky-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-sky-700 transition-colors">Next Step &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="example-step-2" class="example-step hidden">
+                        <div class="flex items-start space-x-4">
+                           <div class="step-indicator">2</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Provide a Smart Prompt</h3>
+                                <p class="text-slate-600 mb-4">Now, craft a prompt that instructs the agent to use Context7. The <code class="bg-slate-200 text-sm p-1 rounded">@context7</code> tag directs the agent to leverage the MCP server for up-to-date information on the `psycopg2` Python library.</p>
+                                <div class="bg-slate-100 p-4 rounded-lg border border-slate-200">
+                                    <p class="font-mono text-slate-800">Using @context7, write a Python script that connects to a PostgreSQL database and creates a table named 'employees' with columns for id, name, and role. Also, add documentation explaining how the script works.</p>
+                                </div>
+                                <button onclick="showStep(3)" class="mt-6 bg-sky-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-sky-700 transition-colors">Show Generated Output &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="example-step-3" class="example-step hidden">
+                        <div class="flex items-start space-x-4">
+                            <div class="step-indicator">3</div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Review the Output</h3>
+                                <p class="text-slate-600 mb-4">Gemini uses its `WriteFile` tool to create a complete, documented, and accurate Python script based on the latest best practices for the library.</p>
+                                <div class="code-block">
+                                    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre># db_setup.py
+import psycopg2
+import os
+
+def create_employees_table():
+    """
+    Connects to the PostgreSQL database and creates the 'employees' table.
+
+    This script uses database credentials stored in environment variables
+    (DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT) to establish a
+    connection. It then executes a SQL command to create a new table
+    named 'employees' if it does not already exist. The table includes
+    an auto-incrementing primary key 'id', a 'name' field, and a 'role' field.
+    The connection is properly closed after the operation.
+    """
+    conn = None
+    try:
+        # Connect to your postgres DB
+        conn = psycopg2.connect(
+            dbname=os.environ.get("DB_NAME"),
+            user=os.environ.get("DB_USER"),
+            password=os.environ.get("DB_PASSWORD"),
+            host=os.environ.get("DB_HOST"),
+            port=os.environ.get("DB_PORT")
+        )
+        cur = conn.cursor()
+
+        # SQL command to create a table
+        create_table_command = """
+        CREATE TABLE IF NOT EXISTS employees (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
+            role VARCHAR(255) NOT NULL
+        );
+        """
+        
+        cur.execute(create_table_command)
+        conn.commit()
+        print("Table 'employees' created successfully.")
+        
+        cur.close()
+    except (Exception, psycopg2.DatabaseError) as error:
+        print(error)
+    finally:
+        if conn is not None:
+            conn.close()
+
+if __name__ == '__main__':
+    create_employees_table()
+</pre>
+                                </div>
+                                <button onclick="showStep(1)" class="mt-6 bg-slate-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-slate-600 transition-colors">&larr; Restart Example</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 border-t border-slate-200 pt-8">
+            <p class="text-slate-600 mb-4">Ready to go deeper?</p>
+            <div class="flex justify-center space-x-4">
+                <a href="https://github.com/google-gemini/gemini-cli" target="_blank" class="bg-slate-800 text-white font-semibold py-2 px-5 rounded-lg hover:bg-slate-900 transition-colors">Official Documentation</a>
+                <a href="https://codelabs.developers.google.com/gemini-cli-hands-on" target="_blank" class="bg-sky-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-sky-700 transition-colors">Hands-On Codelab</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        function showSection(targetId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.id === `nav-${targetId}`) {
+                    link.classList.add('active');
+                }
+            });
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === `content-${targetId}`) {
+                    section.classList.add('active');
+                }
+            });
+        }
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const targetId = link.id.replace('nav-', '');
+                showSection(targetId);
+            });
+        });
+
+        function copyCode(button) {
+            const codeBlock = button.parentElement;
+            const code = codeBlock.querySelector('pre').innerText;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            button.innerText = 'Copied!';
+            setTimeout(() => {
+                button.innerText = 'Copy';
+            }, 2000);
+        }
+
+        const exampleSteps = document.querySelectorAll('.example-step');
+        function showStep(stepNumber) {
+            exampleSteps.forEach((step, index) => {
+                if (index + 1 === stepNumber) {
+                    step.classList.remove('hidden');
+                } else {
+                    step.classList.add('hidden');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if(document.getElementById('toolsChart')) {
+                const ctx = document.getElementById('toolsChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['File System', 'Web Access', 'Execution', 'Memory'],
+                        datasets: [{
+                            label: 'Tool Categories',
+                            data: [4, 2, 1, 1],
+                            backgroundColor: [
+                                'rgba(2, 132, 199, 0.8)', // sky-600
+                                'rgba(14, 165, 233, 0.8)', // sky-500
+                                'rgba(56, 189, 248, 0.8)', // sky-400
+                                'rgba(125, 211, 252, 0.8)'  // sky-300
+                            ],
+                            borderColor: [
+                                'rgba(2, 132, 199, 1)',
+                                'rgba(14, 165, 233, 1)',
+                                'rgba(56, 189, 248, 1)',
+                                'rgba(125, 211, 252, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed;
+                                        }
+                                        return label + ' tools';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
